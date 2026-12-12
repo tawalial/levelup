@@ -1,0 +1,12 @@
+name = "levelup"
+main = "src/index.js"
+compatibility_date = "2026-12-12"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "levelup-auth-db"
+database_id = "250a8bfa-6b99-45db-a131-c285753104fd"

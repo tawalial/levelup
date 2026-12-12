@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>LevelUp — Personal Growth</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">L</span> LEVELUP</a>
+    <span class="tagline">PERSONAL GROWTH SYSTEM</span>
+  </header>
+
+  <main id="authScreen" class="auth-screen">
+    <section class="auth-card">
+      <div class="auth-logo">L</div>
+      <p class="eyebrow">PERSONAL GROWTH SYSTEM</p>
+      <h1 id="authTitle">Selamat datang!</h1>
+      <p class="muted" id="authSubtitle">Masuk untuk melanjutkan perjalananmu.</p>
+      <form id="loginForm" class="auth-form">
+        <label>Username<input id="loginUsername" autocomplete="username" minlength="3" maxlength="20" placeholder="Masukkan username" required></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" required></label>
+        <button class="primary-btn" type="submit">Masuk</button>
+      </form>
+      <form id="registerForm" class="auth-form hidden">
+        <label>Username<input id="registerUsername" autocomplete="username" minlength="3" maxlength="20" placeholder="3–20 karakter, huruf/angka/_" required></label>
+        <label>Password<input id="registerPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Minimal 8 karakter" required></label>
+        <label>Konfirmasi password<input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Ulangi password" required></label>
+        <button class="primary-btn" type="submit">Buat akun</button>
+      </form>
+      <p class="auth-switch" id="authSwitch">Belum punya akun? <button type="button" id="showRegister">Daftar</button></p>
+      <p class="auth-message" id="authMessage" role="status"></p>
+    </section>
+  </main>
+
+  <main id="appScreen" class="container hidden">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR DAILY PROGRESS</p>
+        <h1>Bangun versi <span>lebih baik.</span></h1>
+        <p class="muted">Sedikit kemajuan yang konsisten tetaplah kemajuan.</p>
+      </div>
+      <div class="account-actions"><span class="date-chip" id="todayLabel">Hari ini</span><span class="user-chip" id="userLabel"></span><button class="logout-btn" id="logoutBtn" type="button">Keluar</button></div>
+    </section>
+
+    <section class="overall panel">
+      <div class="overall-top">
+        <div>
+          <p class="eyebrow">OVERALL LEVEL</p>
+          <div class="level-line"><strong id="overallLevel">LEVEL 1</strong><span class="xp-total" id="totalXp">0 XP</span></div>
+        </div>
+        <div class="level-icon">✦</div>
+      </div>
+      <div class="progress-track"><div id="overallProgress" class="progress-fill overall-fill"></div></div>
+      <div class="progress-caption"><span id="overallCurrent">0 XP</span><span id="overallNext">100 XP menuju level berikutnya</span></div>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">THREE PILLARS</p><h2>Perkembanganmu</h2></div>
+      <span class="small-muted">Level tiap kategori terpisah</span>
+    </section>
+    <section class="category-grid">
+      <article class="category-card workout">
+        <div class="card-head"><span class="category-icon">💪</span><span class="category-label">PHYSICAL</span></div>
+        <h3>Kekuatan</h3><p class="muted">Workout & stamina</p>
+        <div class="category-stats"><strong id="workoutLevel">Lv. 1</strong><span id="workoutXp">0 XP</span></div>
+        <div class="progress-track"><div id="workoutProgress" class="progress-fill"></div></div>
+      </article>
+      <article class="category-card spiritual">
+        <div class="card-head"><span class="category-icon">☪</span><span class="category-label">SPIRITUAL</span></div>
+        <h3>Spiritual</h3><p class="muted">Sholat & ibadah</p>
+        <div class="category-stats"><strong id="spiritualLevel">Lv. 1</strong><span id="spiritualXp">0 XP</span></div>
+        <div class="progress-track"><div id="spiritualProgress" class="progress-fill"></div></div>
+      </article>
+      <article class="category-card learning">
+        <div class="card-head"><span class="category-icon">📚</span><span class="category-label">KNOWLEDGE</span></div>
+        <h3>Pengetahuan</h3><p class="muted">Belajar & membaca</p>
+        <div class="category-stats"><strong id="learningLevel">Lv. 1</strong><span id="learningXp">0 XP</span></div>
+        <div class="progress-track"><div id="learningProgress" class="progress-fill"></div></div>
+      </article>
+    </section>
+
+    <section class="section-heading activity-heading">
+      <div><p class="eyebrow">DAILY ACTIONS</p><h2>Catat aktivitas</h2></div>
+      <span class="small-muted">Checklist + input manual</span>
+    </section>
+
+    <section class="panel activity-panel">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="checklist">Checklist harian</button>
+        <button class="tab" data-tab="manual">Tambah manual</button>
+      </div>
+
+      <div id="checklistView">
+        <div class="filter-row">
+          <label for="checkCategory">Kategori</label>
+          <select id="checkCategory">
+            <option value="spiritual">🕌 Spiritual</option>
+            <option value="workout">💪 Workout</option>
+            <option value="learning">📚 Belajar</option>
+          </select>
+        </div>
+        <div id="checklistItems" class="checklist-items"></div>
+        <p class="helper">Checklist hanya bisa dicatat satu kali per aktivitas setiap hari.</p>
+      </div>
+
+      <form id="manualForm" class="manual-form hidden">
+        <label>Nama aktivitas<input id="activityTitle" maxlength="80" placeholder="Contoh: Belajar dasar Linux" required></label>
+        <div class="form-row">
+          <label>Kategori<select id="activityCategory">
+            <option value="workout">Workout / Kekuatan</option>
+            <option value="spiritual">Sholat / Spiritual</option>
+            <option value="learning">Belajar / Pengetahuan</option>
+          </select></label>
+          <label>XP<input id="activityXp" type="number" min="1" max="500" value="15" required></label>
+        </div>
+        <button class="primary-btn" type="submit">＋ Simpan aktivitas</button>
+      </form>
+    </section>
+
+    <section class="section-heading history-heading">
+      <div><p class="eyebrow">YOUR JOURNEY</p><h2>Riwayat aktivitas</h2></div>
+      <span class="small-muted" id="historyCount">0 aktivitas</span>
+    </section>
+    <section class="panel history-panel">
+      <div id="historyList" class="history-list"><p class="empty-state">Belum ada aktivitas. Mulai dari satu langkah kecil hari ini.</p></div>
+    </section>
+    <p class="footer-note">LevelUp · Fokus pada proses, bukan perlombaan.</p>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
